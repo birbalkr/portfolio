@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { NavLink } from "react-router"
 import { AiOutlineCloseCircle, AiOutlineMenu } from "react-icons/ai";
+import { BiDownArrowAlt } from "react-icons/bi";
 
 function Navbar() {
     const [isOpen, setIsOpen] = useState(false)
@@ -24,12 +25,6 @@ function Navbar() {
                         : "text-textcolor hover:bg-gray-200"
                     }`
                 } to="/about">About</NavLink>
-                <NavLink className={({ isActive }) =>
-                    `rounded-full px-5 py-2 text-sm font-medium transition-all duration-300 ${isActive
-                        ? "bg-accent text-textcolor"
-                        : "text-textcolor hover:bg-gray-200"
-                    }`
-                } to="/skill">Toolkit</NavLink>
                 <NavLink className={({ isActive }) =>
                     `rounded-full px-5 py-2 text-sm font-medium transition-all duration-300 ${isActive
                         ? "bg-accent text-textcolor"
@@ -95,7 +90,7 @@ function Navbar() {
                                 : "text-background hover:text-textcolor hover:bg-accent"
                             }`
                         } to="/contact">Contact</NavLink>
-                        <button className="rounded-full bg-textcolor px-6 py-3 text-sm font-semibold text-background transition hover:bg-accent hover:text-textcolor">Let's talk</button>
+                        <NavLink className="rounded-full bg-textcolor px-6 py-3 text-sm font-semibold text-background transition hover:bg-accent hover:text-textcolor" to="/contact"><BiDownArrowAlt size={20} />Resume</NavLink>
 
                     </div>
                 </div>

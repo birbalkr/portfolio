@@ -1,6 +1,5 @@
 import { Link } from "react-router";
 import {
-  // Github,
   Mail,
   ArrowUpRight,
   Code2,
@@ -32,14 +31,12 @@ function About() {
     { name: "Express.js", icon: <SiExpress size={20} /> },
     { name: "MongoDB", icon: <BiLogoMongodb size={20} /> },
     { name: "PostgreSQL", icon: <BiLogoPostgresql size={20} /> },
-    { name: "TypeScript", icon: <BiLogoTypescript size={20}/> },
+    { name: "TypeScript", icon: <BiLogoTypescript size={20} /> },
     { name: "Tailwind CSS", icon: <BiLogoTailwindCss /> },
-    { name: "MySQL", icon: <GrMysql /> },
-    { name: "Docker", icon: <BiLogoDocker /> },
-    { name: "Kubernetes", icon: <BiLogoKubernetes /> },
-    { name: "Redux", icon: <BiLogoRedux /> },
-    // { name: "MySQL", icon: null },
-    
+    { name: "MySQL", icon: <GrMysql size={20} /> },
+    { name: "Docker", icon: <BiLogoDocker size={20} /> },
+    { name: "Kubernetes", icon: <BiLogoKubernetes size={20} /> },
+    { name: "Redux", icon: <BiLogoRedux size={20} /> },
   ];
 
   const stats = [
@@ -174,7 +171,6 @@ function About() {
             These are some of the tools and technologies I use to build web
             applications, mobile apps, and backend systems.
           </p>
-
           <div className="mt-9 flex flex-wrap gap-3">
             {skills.map((skill) => (
               <span
