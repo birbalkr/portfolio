@@ -2,6 +2,7 @@ import { useState } from "react"
 import { NavLink } from "react-router"
 import { AiOutlineCloseCircle, AiOutlineMenu } from "react-icons/ai";
 import { BiDownArrowAlt } from "react-icons/bi";
+import resume from "../../assets/resume.pdf";
 
 function Navbar() {
     const [isOpen, setIsOpen] = useState(false)
@@ -39,8 +40,16 @@ function Navbar() {
                 } to="/contact">Contact</NavLink>
             </div>
             <div className="hidden md:block">
-                <button className="rounded-full bg-textcolor px-6 py-3 text-sm font-semibold text-background transition hover:bg-accent hover:text-textcolor">Let's talk</button>
-            </div>
+                <a
+                    href={resume}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download="Birbal_Kumar_Resume.pdf"
+                    className="flex items-center gap-2 rounded-full bg-textcolor px-6 py-3 text-sm font-semibold text-background transition hover:bg-accent hover:text-textcolor"
+                >
+                    <BiDownArrowAlt size={20} />
+                    Resume
+                </a></div>
             <button
                 onClick={() => setIsOpen(!isOpen)}
                 className="rounded-lg p-2 text-white md:hidden"
@@ -55,7 +64,7 @@ function Navbar() {
 
             {/* mobile view */}
             {isOpen && (
-                <div className="absolute top-16 left-0 w-full bg-textcolor px-6 pt-6 pb-0 backdrop-blur-lg md:hidden text-">
+                <div className="absolute top-16 left-0 w-full bg-textcolor px-6 pt-6 pb-6 backdrop-blur-lg md:hidden rounded-2xl text-2xl">
                     <div className="flex flex-col gap-4">
                         <NavLink className={({ isActive }) =>
                             `rounded-full px-5 py-2 text-sm font-medium transition-all duration-300 ${isActive
@@ -90,7 +99,7 @@ function Navbar() {
                                 : "text-background hover:text-textcolor hover:bg-accent"
                             }`
                         } to="/contact">Contact</NavLink>
-                        <NavLink className="rounded-full bg-textcolor px-6 py-3 text-sm font-semibold text-background transition hover:bg-accent hover:text-textcolor" to="/contact"><BiDownArrowAlt size={20} />Resume</NavLink>
+                        <NavLink className="flex rounded-full bg-textcolor px-6 py-3 text-sm font-semibold text-background transition hover:bg-accent hover:text-textcolor" to="/contact"><BiDownArrowAlt size={20} />Resume</NavLink>
 
                     </div>
                 </div>
