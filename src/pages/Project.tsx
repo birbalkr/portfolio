@@ -1,10 +1,18 @@
 
 import {
   ArrowUpRight,
-//   Github,
+  //   Github,
   ExternalLink,
   FolderCode,
+  Layers,
+  Globe,
+  Smartphone,
+  Server,
+  BrainCircuit,
+  Container,
+
 } from "lucide-react";
+import { useState } from "react";
 import { BiLogoGithub } from "react-icons/bi";
 
 const projects = [
@@ -65,7 +73,18 @@ const projects = [
   },
 ];
 
+const categories = [
+  { name: "All", icon: Layers },
+  { name: "Web", icon: Globe },
+  { name: "Android", icon: Smartphone },
+  { name: "Backend", icon: Server },
+  { name: "AI", icon: BrainCircuit },
+  { name: "DevOps", icon: Container },
+];
+
 function Project() {
+  const [active, setActive] = useState("All");
+
   return (
     <section className="min-h-screen bg-background px-6 pt-10 text-foreground">
       <div className="mx-auto max-w-6xl">
@@ -76,21 +95,62 @@ function Project() {
             MY SELECTED WORK
           </p>
 
-          <div className="flex flex-col justify-between gap-8 md:flex-row md:items-end">
-            <div>
-              <h1 className="font-serif text-5xl leading-tight sm:text-7xl">
-                Things I've
-                <br />
-                <span className="text-lime-500">built so far.</span>
-              </h1>
-            </div>
+          <section>
+            <div className="flex flex-col justify-between gap-10 border-b border-black/10 pb-10 md:flex-row md:items-end">
 
-            <p className="max-w-sm text-base leading-7 text-gray-500">
-              A collection of projects I've worked on while learning,
-              experimenting, and building useful web and mobile
-              applications.
-            </p>
-          </div>
+              {/* Left Content */}
+              <div className="space-y-5">
+                <span className="text-xs font-semibold uppercase tracking-[0.3em] text-lime-600">
+                  Selected Work / 2026
+                </span>
+
+                <h1 className="font-serif text-5xl leading-[1.05] tracking-tight sm:text-7xl">
+                  Things I've
+                  <br />
+                  <span className="italic text-lime-500">
+                    built so far.
+                  </span>
+                </h1>
+
+                <p className="max-w-md text-sm leading-7 text-gray-500 sm:text-base">
+                  A collection of ideas turned into reality through
+                  code, creativity, and continuous experimentation.
+                </p>
+              </div>
+
+              {/* Right Categories */}
+              <div className="space-y-4 md:max-w-[400px]">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold uppercase tracking-widest text-gray-500">
+                    Explore projects
+                  </span>
+                  <span className="text-xs text-gray-400">01 — 06</span>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+                  {categories.map(({ name, icon: Icon }) => {
+                    const isActive = active === name;
+
+                    return (
+                      <button
+                        key={name}
+                        onClick={() => setActive(name)}
+                        className={`group flex items-center gap-2 rounded-full border px-4 py-3 text-sm font-medium transition-all duration-300
+                  ${isActive
+                            ? "border-lime-500 bg-lime-500 text-black shadow-lg shadow-lime-500/20"
+                            : "border-black/10 bg-black/[0.02] text-gray-500 hover:border-lime-500 hover:text-lime-600"
+                          }`}
+                      >
+                        <Icon size={16} strokeWidth={1.8} />
+                        {name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+            </div>
+          </section>
 
           <div className="mt-10 flex items-center gap-3 text-sm text-gray-500">
             <FolderCode size={18} />
@@ -234,7 +294,7 @@ function Project() {
                     rel="noreferrer"
                     className="inline-flex items-center gap-2 text-sm font-medium transition hover:text-lime-600"
                   >
-                    <BiLogoGithub  size={17} /> GitHub
+                    <BiLogoGithub size={17} /> GitHub
                   </a>
                 )}
 
@@ -249,7 +309,8 @@ function Project() {
 
         </div>
 
-        {/* Bottom CTA */}
+
+        {/* contact div  */}
         <div className="my-20 rounded-3xl bg-accent px-8 py-14 text-center sm:px-12">
           <p className="text-sm font-semibold tracking-widest">
             HAVE AN IDEA?

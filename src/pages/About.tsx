@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import {
   BiLogoDocker,
+  BiLogoGithub,
   BiLogoKubernetes,
   BiLogoMongodb,
   BiLogoNodejs,
@@ -94,7 +95,6 @@ function About() {
               </p>
             </div>
 
-            {/* Buttons */}
             <div className="mt-9 flex flex-wrap gap-4">
               <Link
                 to="/project"
@@ -120,7 +120,7 @@ function About() {
                 aria-label="GitHub"
                 className="transition hover:text-lime-600"
               >
-                {/* <Github size={21} /> */}
+                <BiLogoGithub size={21} />
               </a>
 
               <a
@@ -187,7 +187,7 @@ function About() {
         </div>
 
         {/* What I Enjoy */}
-        <div className="grid gap-6 border-t border-black/10 py-16 md:grid-cols-3">
+        <div className="grid gap-6 border-t border-black/10 py-16 grid-cols-2  md:grid-cols-3">
           <div>
             <Code2 className="mb-4 text-lime-600" size={28} />
             <h3 className="font-serif text-xl">Building for Web</h3>

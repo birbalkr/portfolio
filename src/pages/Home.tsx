@@ -132,7 +132,7 @@ export default function Home() {
             </section>
 
             <section>
-                <div className="mx-auto grid max-w-6xl items-start gap-16 lg:grid-cols-2">
+                <div className="mx-auto grid max-w-6xl items-start gap-16 lg:grid-cols-2 p-6">
                     {/* Left column */}
                     <div>
                         <p className="mb-4 text-xs font-semibold tracking-widest text-accent">

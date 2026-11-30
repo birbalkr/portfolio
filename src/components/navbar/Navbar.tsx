@@ -81,12 +81,7 @@ function Navbar() {
                                 : "text-background hover:text-textcolor hover:bg-accent"
                             }`
                         } to="/about">About</NavLink>
-                        <NavLink className={({ isActive }) =>
-                            `rounded-full px-5 py-2 text-sm font-medium transition-all duration-300 ${isActive
-                                ? "bg-accent text-textcolor"
-                                : "text-background hover:text-textcolor hover:bg-accent"
-                            }`
-                        } to="/skill">Toolkit</NavLink>
+
                         <NavLink className={({ isActive }) =>
                             `rounded-full px-5 py-2 text-sm font-medium transition-all duration-300 ${isActive
                                 ? "bg-accent text-textcolor"
