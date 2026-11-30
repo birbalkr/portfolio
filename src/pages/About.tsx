@@ -8,35 +8,67 @@ import {
   Trophy,
   GraduationCap,
   Smartphone,
+  Lightbulb,
 } from "lucide-react";
-import { BiLogoMongodb, BiLogoNodejs, BiLogoPostgresql, BiLogoReact } from "react-icons/bi";
+import {
+  BiLogoDocker,
+  BiLogoKubernetes,
+  BiLogoMongodb,
+  BiLogoNodejs,
+  BiLogoPostgresql,
+  BiLogoReact,
+  BiLogoRedux,
+  BiLogoTailwindCss,
+  BiLogoTypescript,
+} from "react-icons/bi";
 import { SiExpress } from "react-icons/si";
+import { GrMysql } from "react-icons/gr";
 
 function About() {
   const skills = [
-    "React.js",
-    "React Native",
-    "Node.js",
-    "Express.js",
-    "MongoDB",
-    "TypeScript",
-    "Tailwind CSS",
-    "MySQL",
+    { name: "React.js", icon: <BiLogoReact size={20} /> },
+    { name: "React Native", icon: <Smartphone size={20} /> },
+    { name: "Node.js", icon: <BiLogoNodejs size={20} /> },
+    { name: "Express.js", icon: <SiExpress size={20} /> },
+    { name: "MongoDB", icon: <BiLogoMongodb size={20} /> },
+    { name: "PostgreSQL", icon: <BiLogoPostgresql size={20} /> },
+    { name: "TypeScript", icon: <BiLogoTypescript size={20}/> },
+    { name: "Tailwind CSS", icon: <BiLogoTailwindCss /> },
+    { name: "MySQL", icon: <GrMysql /> },
+    { name: "Docker", icon: <BiLogoDocker /> },
+    { name: "Kubernetes", icon: <BiLogoKubernetes /> },
+    { name: "Redux", icon: <BiLogoRedux /> },
+    // { name: "MySQL", icon: null },
+    
   ];
 
   const stats = [
-    { number: "04", label: "Projects", icon: <Folder className="mb-4 text-lime-600" size={28} /> },
-    { number: "01", label: "Hackathon", icon: <Trophy className="mb-4 text-lime-600" size={28} /> },
-    { number: "04", label: "Projects", icon: <Code2 className="mb-4 text-lime-600" size={28} /> },
-    { number: "MCA", label: "Final Year", icon: <GraduationCap className="mb-4 text-lime-600" size={28} /> },
+    {
+      number: "04",
+      label: "Projects",
+      icon: <Folder className="mb-4 text-lime-600" size={28} />,
+    },
+    {
+      number: "01",
+      label: "Hackathon",
+      icon: <Trophy className="mb-4 text-lime-600" size={28} />,
+    },
+    {
+      number: "04",
+      label: "Projects",
+      icon: <Code2 className="mb-4 text-lime-600" size={28} />,
+    },
+    {
+      number: "MCA",
+      label: "Final Year",
+      icon: <GraduationCap className="mb-4 text-lime-600" size={28} />,
+    },
   ];
 
   return (
     <section className="relative bg-background px-6 pt-10 text-foreground">
       <div className="mx-auto max-w-6xl">
-
         <div className="grid items-center gap-16 py-20 lg:grid-cols-2">
-
           <div>
             <p className="mb-5 text-sm font-semibold tracking-[0.2em] text-lime-600">
               HELLO, I'M BIRBAL
@@ -50,17 +82,18 @@ function About() {
 
             <div className="mt-8 space-y-5 text-base leading-8 text-gray-600">
               <p>
-                I'm Birbal, an MCA final-year student and Full Stack
-                Developer who enjoys turning ideas into useful web and
-                mobile applications. I work with React, React Native,
-                Node.js, and MongoDB, and enjoy building both user-friendly
-                interfaces and reliable backend systems.
+                I'm Birbal, an MCA final-year student and Full Stack Developer
+                who enjoys turning ideas into useful web and mobile
+                applications. I work with React, React Native, Node.js, and
+                MongoDB, and enjoy building both user-friendly interfaces and
+                reliable backend systems.
               </p>
               <p className="text-base leading-8 text-gray-600">
-                I'm always curious to learn new technologies and improve through hands-on
-                projects. Currently, I'm exploring AI Engineering, Next.js, and system
-                design. I'm looking for a junior software developer opportunity where I can
-                contribute, learn from experienced developers, and grow as an engineer.
+                I'm always curious to learn new technologies and improve through
+                hands-on projects. Currently, I'm exploring AI Engineering,
+                Next.js, and system design. I'm looking for a junior software
+                developer opportunity where I can contribute, learn from
+                experienced developers, and grow as an engineer.
               </p>
             </div>
 
@@ -109,49 +142,7 @@ function About() {
             </div>
           </div>
 
-
-          <div>
-            right
-          </div>
-
-        </div>
-
-
-        <div className="grid grid-cols-2 gap-20  p-5 items-start">
-          <div className="flex-1 justify-center items-center">
-            <div>
-              <span className="gap-2 items-center m-2 bg-accent border p-2 rounded-xl">Skills</span>
-            </div>
-            <div className="flex gap-2 items-center p-1 m-2">
-              <div><BiLogoReact size={20} className="text-headingcolor" /></div>
-              <div>React</div>
-            </div>
-
-            <div className="flex gap-2 items-center p-1 m-2">
-              <div><Smartphone size={20} className="text-headingcolor" /></div>
-              <div>React Native</div>
-            </div>
-
-            <div className="flex gap-2 items-center p-1 m-2">
-              <div><BiLogoNodejs size={20} className="text-headingcolor" /></div>
-              <div>Node.js</div>
-            </div>
-
-            <div className="flex gap-2 items-center p-1 m-2">
-              <div><SiExpress size={20} className="text-headingcolor" /></div>
-              <div>Express.js</div>
-            </div>
-
-            <div className="flex gap-2 items-center p-1 m-2">
-              <div><BiLogoMongodb size={20} className="text-headingcolor" /></div>
-              <div>MongoDB</div>
-            </div>
-
-            <div className="flex gap-2 items-center p-1 m-2">
-              <div><BiLogoPostgresql size={20} className="text-headingcolor" /></div>
-              <div>Postgresql</div>
-            </div>
-          </div>
+          {/* right  side code  */}
 
           <div className="grid gap-5 grid-cols-2">
             {stats.map((stat) => (
@@ -160,19 +151,17 @@ function About() {
                 className="rounded-2xl border border-black/10 p-7 transition hover:-translate-y-1"
               >
                 <div>{stat.icon}</div>
-                <h2 className="font-serif text-4xl text-foreground">{stat.number}</h2>
+                <h2 className="font-serif text-4xl text-foreground">
+                  {stat.number}
+                </h2>
                 <p className="mt-2 text-sm text-gray-500">{stat.label}</p>
               </div>
             ))}
           </div>
-
-
-
-
         </div>
 
         {/* Skills Section */}
-        {/* <div className="border-t border-black/10 py-16">
+        <div className="border-t border-black/10 py-16">
           <p className="mb-3 text-sm font-semibold tracking-[0.2em] text-lime-600">
             MY TOOLKIT
           </p>
@@ -182,24 +171,27 @@ function About() {
           </h2>
 
           <p className="mt-4 max-w-xl leading-7 text-gray-500">
-            These are some of the tools and technologies I use to
-            build web applications, mobile apps, and backend systems.
+            These are some of the tools and technologies I use to build web
+            applications, mobile apps, and backend systems.
           </p>
 
           <div className="mt-9 flex flex-wrap gap-3">
             {skills.map((skill) => (
               <span
-                key={skill}
-                className="rounded-full border border-black/15 px-5 py-3 text-sm transition hover:border-accent hover:bg-accent"
+                key={skill.name}
+                className="flex items-center gap-2 rounded-full border border-black/15 px-5 py-3 text-sm transition hover:border-accent hover:bg-accent"
               >
-                {skill}
+                {skill.icon && (
+                  <span className="text-headingcolor">{skill.icon}</span>
+                )}
+                {skill.name}
               </span>
             ))}
           </div>
-        </div> */}
+        </div>
 
         {/* What I Enjoy */}
-        {/* <div className="grid gap-6 border-t border-black/10 py-16 md:grid-cols-3">
+        <div className="grid gap-6 border-t border-black/10 py-16 md:grid-cols-3">
           <div>
             <Code2 className="mb-4 text-lime-600" size={28} />
             <h3 className="font-serif text-xl">Building for Web</h3>
@@ -223,8 +215,7 @@ function About() {
               Learning new technologies and solving practical problems.
             </p>
           </div>
-        </div> */}
-
+        </div>
       </div>
     </section>
   );
