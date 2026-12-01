@@ -1,9 +1,8 @@
 
 import { useState } from "react";
+import emailjs from '@emailjs/browser';
 import {
   ArrowUpRight,
-//   Github,
-//   Linkedin,
   Mail,
   MapPin,
   Send,
@@ -11,6 +10,8 @@ import {
 import { BiLogoGithub, BiLogoLinkedin } from "react-icons/bi";
 
 function Contact() {
+  // const form = useRef();
+
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -24,16 +25,33 @@ function Contact() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const subject = encodeURIComponent(form.subject);
-    const body = encodeURIComponent(
-      `Hi Birbal,\n\n${form.message}\n\nFrom: ${form.name}\nEmail: ${form.email}`
-    );
-
-    window.location.href =
-      `mailto:birbalkr1435@gmail.com?subject=${subject}&body=${body}`;
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        {
+          from_name: form.name,
+          from_email: form.email,
+          subject: form.subject,
+          message: form.message,
+        },
+        {
+          publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+        }
+      );
+      console.log("SUCCESS!");
+      setForm({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+    } catch (error) {
+      console.log("FAILED...", error);
+    }
   };
 
   return (
